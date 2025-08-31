@@ -51,7 +51,7 @@ const Pricing = () => {
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-16 bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-600 to-purple-600 text-white py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -86,13 +86,13 @@ const Pricing = () => {
       </section>
 
       {/* Pricing Plans */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-8">
             {plans.map((plan, index) => (
               <div
                 key={index}
-                className={`relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ${
+                className={`relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ${
                   plan.popular ? 'ring-2 ring-blue-500 scale-105' : ''
                 }`}
               >
@@ -107,11 +107,11 @@ const Pricing = () => {
                 
                 <div className="p-8">
                   <div className="text-center mb-8">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
-                    <p className="text-gray-600 mb-4">{plan.description}</p>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{plan.name}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">{plan.description}</p>
                     <div className="flex items-center justify-center">
-                      <span className="text-4xl font-bold text-gray-900">${plan.price}</span>
-                      <span className="text-gray-600 ml-2">/{isAnnual ? 'year' : 'month'}</span>
+                      <span className="text-4xl font-bold text-gray-900 dark:text-white">${plan.price}</span>
+                      <span className="text-gray-600 dark:text-gray-400 ml-2">/{isAnnual ? 'year' : 'month'}</span>
                     </div>
                     {isAnnual && (
                       <p className="text-green-600 text-sm mt-2 font-medium">
@@ -126,7 +126,7 @@ const Pricing = () => {
                         <div className="bg-green-100 p-1 rounded-full mr-3 mt-1">
                           <Check className="h-3 w-3 text-green-600" />
                         </div>
-                        <span className="text-gray-700">{feature}</span>
+                        <span className="text-gray-700 dark:text-gray-300">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -135,7 +135,7 @@ const Pricing = () => {
                     className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 ${
                       plan.popular
                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg transform hover:scale-105'
-                        : 'bg-gray-900 text-white hover:bg-gray-800'
+                        : 'bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600'
                     }`}
                   >
                     Choose {plan.name}
@@ -146,10 +146,10 @@ const Pricing = () => {
           </div>
           
           <div className="text-center mt-12">
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
               All plans include a 7-day free trial. No credit card required.
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-500">
               Prices shown in USD. Taxes may apply. Plans and pricing may vary by region.
             </p>
           </div>
@@ -157,9 +157,9 @@ const Pricing = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-gray-800 transition-colors duration-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">
             Frequently Asked Questions
           </h2>
           
@@ -182,9 +182,9 @@ const Pricing = () => {
                 answer: 'The number of devices depends on your plan. Basic allows 1 device, Standard allows 2, and Premium allows up to 4 simultaneous streams.'
               }
             ].map((faq, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{faq.question}</h3>
-                <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+              <div key={index} className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">{faq.question}</h3>
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
